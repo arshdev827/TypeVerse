@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>TYPEVERSE — Typography Playground</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================
+       GLOBAL
+    ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #080808;
+            --surface: #111111;
+            --border: #252525;
+            --text: #ffffff;
+            --muted: #777777;
+            --accent: #c8ff00;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "DM Sans", sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: #000;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* =========================
+       NAVIGATION
+    ========================= */
+
+        .navbar {
+            height: 85px;
+            padding: 0 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: "Anton", sans-serif;
+            font-size: 27px;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #999;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-status {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--accent);
+        }
+
+
+        /* =========================
+       HERO
+    ========================= */
+
+        .hero {
+            min-height: 700px;
+
+            padding: 110px 7% 90px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-tag {
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--accent);
+
+            margin-bottom: 35px;
+        }
+
+        .hero-title {
+            font-family: "Anton", sans-serif;
+            font-size: clamp(90px, 16vw, 220px);
+
+            line-height: .8;
+            letter-spacing: -5px;
+
+            text-transform: uppercase;
+        }
+
+        .hero-title .outline {
+            color: transparent;
+            -webkit-text-stroke: 1.5px #fff;
+        }
+
+        .hero-title .accent {
+            color: var(--accent);
+        }
+
+        .hero-description {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+
+            margin-top: 70px;
+        }
+
+        .hero-description p {
+            max-width: 350px;
+
+            color: #888;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .hero-scroll {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--accent);
+        }
+
+        .hero-decoration {
+            position: absolute;
+
+            right: 7%;
+            top: 25%;
+
+            width: 180px;
+            height: 180px;
+
+            border: 1px solid #252525;
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            animation: rotate 20s linear infinite;
+        }
+
+        .hero-decoration::before {
+            content: "T";
+
+            font-family: "Anton", sans-serif;
+            font-size: 90px;
+            color: var(--accent);
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /* =========================
+       MARQUEE
+    ========================= */
+
+        .marquee {
+            background: var(--accent);
+            color: #000;
+
+            padding: 17px 0;
+
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-track {
+            display: inline-block;
+
+            font-family: "Anton", sans-serif;
+            font-size: 30px;
+            letter-spacing: 2px;
+
+            animation: marquee 25s linear infinite;
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+
+        /* =========================
+       PLAYGROUND
+    ========================= */
+
+        .playground {
+            padding: 120px 7% 100px;
+        }
+
+        .playground-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+
+            margin-bottom: 65px;
+        }
+
+        .playground-heading h2 {
+            font-family: "Anton", sans-serif;
+            font-size: clamp(55px, 8vw, 105px);
+            line-height: .9;
+        }
+
+        .playground-heading h2 span {
+            color: var(--accent);
+        }
+
+        .playground-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            max-width: 200px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+       EDITOR
+    ========================= */
+
+        .editor {
+            border: 1px solid var(--border);
+            background: #0d0d0d;
+        }
+
+        .editor-top {
+            padding: 20px 25px;
+
+            border-bottom: 1px solid var(--border);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #aaa;
+        }
+
+        .editor-status {
+            color: var(--accent);
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .editor-input {
+            width: 100%;
+
+            background: transparent;
+            border: none;
+            outline: none;
+
+            padding: 25px;
+
+            color: white;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 16px;
+        }
+
+        .preview-area {
+            min-height: 350px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 45px 25px;
+
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at center,
+                    #191919 0%,
+                    #0d0d0d 70%);
+        }
+
+        .preview-text {
+            font-family: "Anton", sans-serif;
+            font-size: clamp(45px, 9vw, 120px);
+
+            text-align: center;
+            line-height: 1;
+
+            overflow-wrap: anywhere;
+        }
+
+
+        /* =========================
+       EFFECT PREVIEWS
+    ========================= */
+
+        .effect-3d {
+            color: white;
+
+            text-shadow:
+                2px 2px #777,
+                4px 4px #666,
+                6px 6px #555,
+                8px 8px #444,
+                10px 10px #333;
+        }
+
+        .effect-gradient {
+            background: linear-gradient(90deg,
+                    #ff00cc,
+                    #6b5cff,
+                    #00eaff);
+
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .effect-outline {
+            color: transparent;
+            -webkit-text-stroke: 2px white;
+        }
+
+        .effect-fire {
+            color: #fcc3ae;
+            text-shadow:
+                0 0 5px #ff4500,
+                0 0 15px #ff6600,
+                0 0 30px #ff0000;
+        }
+
+        .effect-neon {
+            color: white;
+
+            text-shadow:
+                0 0 5px #c8ff00,
+                0 0 15px #c8ff00,
+                0 0 35px #c8ff00;
+        }
+
+        .effect-glitch {
+            color: white;
+
+            text-shadow:
+                -4px 0 #ff004c,
+                4px 0 #00eaff;
+        }
+
+        .effect-retro {
+            color: #ffb000;
+
+            text-shadow:
+                3px 3px #ff0055,
+                6px 6px #7b2cff;
+        }
+
+        .effect-metallic {
+            background: linear-gradient(180deg,
+                    #ffffff,
+                    #777,
+                    #ffffff,
+                    #444);
+
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .effect-shadow {
+            color: var(--accent);
+            text-shadow: 12px 12px 0 #333;
+        }
+
+        .effect-chromatic {
+            color: white;
+
+            text-shadow:
+                -3px -2px #ff004c,
+                3px 2px #00eaff;
+        }
+
+        .effect-glass {
+            color: rgba(255, 255, 255, .3);
+
+            -webkit-text-stroke: 1px rgba(255, 255, 255, .8);
+
+            text-shadow: 0 0 25px rgba(255, 255, 255, .2);
+        }
+
+        .effect-italic {
+            font-style: italic;
+            letter-spacing: -5px;
+        }
+
+        .effect-bold {
+            font-family: "Anton", sans-serif;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .effect-wave {
+            color: #c8ff00;
+            text-shadow: 0 -8px 15px rgba(200, 255, 0, .3);
+            transform: skewY(-5deg);
+        }
+
+
+        /* =========================
+       EFFECT SELECTOR
+    ========================= */
+
+        .effects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 25px;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .effects-header h3 {
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .effects-header span {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .effects-scroll {
+            display: flex;
+            gap: 12px;
+
+            padding: 25px;
+
+            overflow-x: auto;
+            overflow-y: hidden;
+
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) #222;
+        }
+
+        .effects-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .effects-scroll::-webkit-scrollbar-track {
+            background: #222;
+        }
+
+        .effects-scroll::-webkit-scrollbar-thumb {
+            background: var(--accent);
+        }
+
+        .effect-option {
+            min-width: 155px;
+            height: 115px;
+
+            flex-shrink: 0;
+
+            border: 1px solid #292929;
+            background: #141414;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            padding: 15px;
+
+            cursor: pointer;
+            scroll-snap-align: start;
+
+            transition: .3s;
+        }
+
+        .effect-option:hover {
+            border-color: #777;
+            background: #1c1c1c;
+        }
+
+        .effect-option.active {
+            border-color: var(--accent);
+            background: #1a1e0c;
+        }
+
+        .effect-option small {
+            font-size: 9px;
+            color: #777;
+            letter-spacing: 2px;
+        }
+
+        .effect-option strong {
+            font-family: "Anton", sans-serif;
+            font-size: 25px;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+
+        .effect-option.active strong {
+            color: var(--accent);
+        }
+
+
+        /* =========================
+       CSS OUTPUT
+    ========================= */
+
+        .css-output {
+            padding: 25px;
+
+            border-top: 1px solid var(--border);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .css-info small {
+            display: block;
+
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #777;
+
+            margin-bottom: 10px;
+        }
+
+        .css-info code {
+            color: var(--accent);
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .copy-button {
+            padding: 15px 25px;
+
+            background: var(--accent);
+            border: none;
+
+            color: #000;
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 1px;
+
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .copy-button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================
+       FOOTER
+    ========================= */
+
+        footer {
+            padding: 100px 7% 35px;
+
+            border-top: 1px solid var(--border);
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+
+            margin-bottom: 100px;
+        }
+
+        .footer-title {
+            font-family: "Anton", sans-serif;
+            font-size: clamp(65px, 12vw, 160px);
+
+            line-height: .8;
+            letter-spacing: -3px;
+
+            text-transform: uppercase;
+        }
+
+        .footer-title span {
+            color: transparent;
+            -webkit-text-stroke: 1px white;
+        }
+
+        .footer-message {
+            max-width: 230px;
+
+            color: #777;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-message strong {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .footer-bottom {
+            padding-top: 25px;
+
+            border-top: 1px solid var(--border);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            color: #666;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .footer-bottom span {
+            color: var(--accent);
+        }
+
+
+        /* =========================
+       RESPONSIVE
+    ========================= */
+
+        @media(max-width: 768px) {
+
+            .navbar {
+                height: 70px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                min-height: 570px;
+            }
+
+            .hero-title {
+                letter-spacing: -2px;
+            }
+
+            .hero-decoration {
+                width: 100px;
+                height: 100px;
+                top: 15%;
+            }
+
+            .hero-decoration::before {
+                font-size: 50px;
+            }
+
+            .hero-description {
+                flex-direction: column;
+                align-items: start;
+                gap: 30px;
+            }
+
+            .playground {
+                padding-top: 90px;
+            }
+
+            .playground-heading {
+                flex-direction: column;
+                align-items: start;
+                gap: 20px;
+            }
+
+            .preview-area {
+                min-height: 260px;
+            }
+
+            .css-output {
+                flex-direction: column;
+                align-items: start;
+            }
+
+            .copy-button {
+                width: 100%;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: start;
+                gap: 15px;
+            }
+
+        }
+    </style>
+
+
+
+</head>
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="#" class="logo">
+            TYPE<span>VERSE.</span>
+        </a>
+
+        <ul class="nav-links">
+
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#playground">PLAYGROUND</a></li>
+            <li><a href="#about">ABOUT</a></li>
+
+        </ul>
+
+        <div class="nav-status">
+            ● CREATIVE MODE
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-tag">
+            THE ART OF DIGITAL TYPOGRAPHY / 001
+        </div>
+
+        <div class="hero-decoration"></div>
+
+        <h1 class="hero-title">
+
+            TYPE<br>
+
+            <span class="outline">IS</span>
+
+            ART<span class="accent">.</span>
+
+        </h1>
+
+        <div class="hero-description">
+
+            <p>
+                Letters are not just characters.
+                They are shapes, emotions and
+                visual experiences. Break the
+                ordinary. Create something different.
+            </p>
+
+            <a href="#playground" class="hero-scroll">
+                EXPLORE THE PLAYGROUND ↓
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- MARQUEE -->
+
+    <div class="marquee">
+
+        <div class="marquee-track">
+
+            EXPERIMENT WITH TYPE ✳ BREAK THE RULES ✳
+            CREATE SOMETHING DIFFERENT ✳
+            EXPERIMENT WITH TYPE ✳ BREAK THE RULES ✳
+            CREATE SOMETHING DIFFERENT ✳
+
+        </div>
+
+    </div>
+
+
+    <!-- PLAYGROUND -->
+
+    <main class="playground" id="playground">
+
+        <div class="playground-heading">
+
+            <h2>
+                YOUR TYPE.<br>
+                YOUR <span>RULES.</span>
+            </h2>
+
+            <p>
+                Explore different typography
+                styles and experiment with
+                creative text effects.
+            </p>
+
+        </div>
+
+
+        <div class="editor">
+
+
+            <!-- EDITOR HEADER -->
+
+            <div class="editor-top">
+
+                <div class="editor-label">
+                    TYPOGRAPHY EDITOR
+                </div>
+
+                <div class="editor-status">
+                    ● LIVE PREVIEW
+                </div>
+
+            </div>
+
+
+            <!-- TEXT INPUT -->
+
+            <input type="text" class="editor-input" placeholder="ENTER YOUR TEXT HERE..." value="CREATE SOMETHING">
+
+
+            <!-- PREVIEW -->
+
+            <div class="preview-area">
+
+                <div class="preview-text effect-3d">
+                    CREATE SOMETHING
+                </div>
+
+            </div>
+
+
+            <!-- EFFECTS HEADER -->
+
+            <div class="effects-header">
+
+                <h3>EXPLORE EFFECTS</h3>
+
+                <span>
+                    SCROLL HORIZONTALLY →
+                </span>
+
+            </div>
+
+
+            <!-- HORIZONTAL EFFECT SELECTOR -->
+
+            <div class="effects-scroll">
+
+
+                <div class="effect-option active">
+                    <small>01 / DEPTH</small>
+                    <strong>3D</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>02 / COLOUR</small>
+                    <strong>Gradient</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>03 / STROKE</small>
+                    <strong>Outline</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>04 / LIGHT</small>
+                    <strong>Neon</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>05 / DISTORT</small>
+                    <strong>Glitch</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>06 / RETRO</small>
+                    <strong>Retro</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>07 / METAL</small>
+                    <strong>Metallic</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>08 / SHADOW</small>
+                    <strong>Shadow</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>09 / COLOUR</small>
+                    <strong>Chrome</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>10 / GLASS</small>
+                    <strong>Glass</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>11 / STYLE</small>
+                    <strong>Italic</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>12 / FORM</small>
+                    <strong>Bold</strong>
+                </div>
+
+
+                <div class="effect-option">
+                    <small>13 / MOTION</small>
+                    <strong>Wave</strong>
+                </div>
+
+                <div class="effect-option">
+                    <small>GLOW</small>
+                    <strong>Fire</strong>
+                </div>
+
+
+            </div>
+
+
+            <!-- CSS OUTPUT -->
+
+            <div class="css-output">
+
+                <div class="css-info">
+
+                    <small>GENERATED CSS</small>
+
+                    <code>
+                    text-shadow: 2px 2px #777;
+                </code>
+
+                </div>
+
+                <button class="copy-button">
+                    COPY CSS ↗
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer id="about">
+
+        <div class="footer-top">
+
+            <h2 class="footer-title">
+
+                MAKE<br>
+
+                <span>IT</span> BOLD.
+
+            </h2>
+
+
+            <div class="footer-message">
+
+                <p>
+                    Good typography doesn't
+                    ask for attention.
+                    <strong>It commands it.</strong>
+                </p>
+
+                <br>
+
+                <p>
+                    Experiment freely.
+                    Create without limits.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 TYPEVERSE.
+            </p>
+
+            <p>
+                BUILT FOR <span>CREATIVITY.</span>
+            </p>
+
+            <p>
+                HTML / CSS / JAVASCRIPT
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="TypoScript.js"></script>
+
+</body>
+
+</html>
